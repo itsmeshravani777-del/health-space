@@ -4,7 +4,7 @@
 
 **HEALTH SPACE** is a personal fitness and wellness tracking website designed to help you monitor your health habits, record daily progress, track workouts, and understand your wellness journey — all in one place.
 
-🌐 **Live Website:** [Visit HEALTH.SPACE](https://itsmeshravani777-del.github.io/health-space/)
+🌐 **Live Website:** [Visit HEALTH SPACE](https://itsmeshravani777-del.github.io/health-space/)
 
 ---
 
