@@ -4,783 +4,1197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEALTH.SPACE</title>
+<title>HEALTH.SPACE | Your Wellness Journal</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-:root{
-  --bg:#080e0b;
-  --card:#111c15;
-  --soft:#19271d;
-  --green:#a9c5a5;
-  --text:#e8eee8;
-  --muted:#8b9a8d;
-  --border:#293a2d;
-  --red:#d98b83;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --bg: #fbf8f5;
+  --surface: #fffdfb;
+  --pink: #f4dce3;
+  --pink-dark: #d99aaa;
+  --lavender: #e9e2f4;
+  --sage: #dce9df;
+  --sage-dark: #779783;
+  --peach: #f8e5d7;
+  --yellow: #f7edcf;
+  --text: #514b50;
+  --muted: #948991;
+  --border: #eee6e5;
+  --shadow: 0 8px 28px rgba(105, 79, 91, .07);
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;line-height:1.5;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
 }
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.5}
-.container{max-width:1150px;margin:auto;padding:20px}
-header,.row{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap;
+
+button, input, textarea, select { font: inherit; }
+
+button { cursor: pointer; }
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
 }
-header{padding:18px 0;border-bottom:1px solid var(--border)}
-.logo{font-size:22px;letter-spacing:4px;color:var(--green)}
-.logo small{display:block;font-size:10px;color:var(--muted)}
-h1{font-size:36px;font-weight:500}
-h2{font-size:21px;font-weight:500}
-h3{font-size:16px;font-weight:500}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.card{
-  background:var(--card);border:1px solid var(--border);
-  padding:19px;border-radius:14px;margin:15px 0;
+
+h1 { font-size: 32px; margin: 0; }
+h2 { font-size: 25px; margin: 0 0 8px; }
+h3 { font-size: 19px; margin: 0 0 12px; }
+
+p { line-height: 1.6; }
+
+small, .muted { color: var(--muted); }
+
+.hidden { display: none !important; }
+
+#authScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 15%, #f4dce3 0, transparent 32%),
+    radial-gradient(circle at 90% 85%, #e9e2f4 0, transparent 32%),
+    var(--bg);
 }
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stat{background:var(--soft);padding:15px;border-radius:10px}
-.stat strong{display:block;font-size:24px;color:var(--green)}
-.stat span{font-size:12px;color:var(--muted)}
-button{
-  background:var(--soft);color:var(--text);
-  border:1px solid var(--border);padding:10px 14px;
-  border-radius:8px;
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  padding: 38px;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
 }
-button.primary{background:var(--green);color:#101810}
-button.danger{color:var(--red)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-.tabs button.active{background:var(--green);color:#101810}
-input,select,textarea{
-  width:100%;padding:11px;margin:6px 0 14px;
-  background:#0a120d;color:var(--text);
-  border:1px solid var(--border);border-radius:8px;
+
+.brand {
+  color: var(--sage-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
-textarea{min-height:75px}
-label{font-size:12px;color:var(--muted)}
-.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.section{display:none}
-.section.active{display:block}
-.hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
-.tablewrap{overflow-x:auto}
-canvas{max-height:280px}
-.notice{padding:12px;background:var(--soft);border-radius:8px;font-size:13px}
-#authScreen{min-height:100vh;display:grid;place-items:center;padding:20px}
-.authbox{width:100%;max-width:420px}
-#toast{
- position:fixed;bottom:20px;right:20px;background:var(--soft);
- padding:12px 18px;border-radius:8px;display:none;z-index:10;
+
+.auth-card h1 {
+  margin: 15px 0 8px;
+  font-size: 36px;
 }
-.entry{padding:12px 0;border-bottom:1px solid var(--border)}
-footer{text-align:center;color:var(--muted);padding:30px}
-@media(max-width:700px){
- .container{padding:13px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .grid,.formgrid{grid-template-columns:1fr}
- h1{font-size:29px}
- .tabs button{flex:1;padding:9px 5px;font-size:12px}
+
+.auth-card p { color: var(--muted); }
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 11px;
+  border: 0;
+  border-radius: 12px;
+  background: #f5f0ef;
+  color: var(--muted);
+}
+
+.auth-tabs button.active {
+  background: var(--pink);
+  color: var(--text);
+}
+
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--pink-dark);
+  box-shadow: 0 0 0 3px rgba(217,154,170,.12);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 600;
+  background: var(--sage);
+  color: #526c5b;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-1px); }
+
+.btn-primary {
+  background: var(--pink);
+  color: #805b68;
+}
+
+.btn-secondary {
+  background: var(--lavender);
+  color: #6d6080;
+}
+
+.btn-danger {
+  background: #f7e2e2;
+  color: #a15d65;
+}
+
+.btn-full { width: 100%; }
+
+#app { min-height: 100vh; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 5%;
+  background: rgba(255,253,251,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--sage-dark);
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sync-status {
+  font-size: 12px;
+  color: var(--sage-dark);
+}
+
+.layout {
+  display: flex;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 28px 18px;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 7px;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: var(--pink);
+  color: #805b68;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px 35px 70px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.welcome {
+  margin-bottom: 27px;
+}
+
+.welcome p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.stat-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stat-card:nth-child(1) { background: #f8e8ec; }
+.stat-card:nth-child(2) { background: #e8eee6; }
+.stat-card:nth-child(3) { background: #eee9f6; }
+.stat-card:nth-child(4) { background: #faeddf; }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin-top: 8px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  padding: 23px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 16px;
+}
+
+.full { grid-column: 1 / -1; }
+
+.entry-list {
+  display: grid;
+  gap: 12px;
+}
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px;
+  background: #fcf8f7;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+}
+
+.entry-title { font-weight: 700; }
+.entry-detail {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.entry-actions { display: flex; gap: 7px; }
+
+.delete-btn {
+  border: 0;
+  background: #f7e2e2;
+  color: #a15d65;
+  border-radius: 9px;
+  padding: 7px 10px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.chart-box {
+  min-width: 0;
+  height: 260px;
+}
+
+.empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  background: #fcf8f7;
+  border-radius: 13px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #536b5c;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+
+.mobile-nav { display: none; }
+
+@media(max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .sidebar { width: 185px; }
+  .main { padding: 25px 20px; }
+}
+
+@media(max-width: 650px) {
+  .topbar { padding: 14px 17px; }
+  .logo { font-size: 16px; }
+  .sidebar { display: none; }
+  .main { padding: 23px 15px 100px; }
+  h1 { font-size: 27px; }
+  .cards { gap: 10px; }
+  .stat-card { padding: 15px; }
+  .stat-value { font-size: 23px; }
+  .form-grid, .chart-grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    justify-content: space-around;
+    padding: 10px 3px;
+    background: rgba(255,253,251,.97);
+    border-top: 1px solid var(--border);
+  }
+  .mobile-nav .nav-btn {
+    width: auto;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 10px;
+    padding: 8px 9px;
+    margin: 0;
+  }
+  .mobile-nav .nav-btn span:first-child { font-size: 17px; }
+  .entry { flex-direction: column; }
+  .entry-actions { align-self: flex-end; }
+  .auth-card { padding: 27px 22px; }
 }
 </style>
 </head>
 
 <body>
 
-<div id="authScreen">
-  <div class="card authbox">
-    <div class="logo">HEALTH.SPACE
-      <small>YOUR PERSONAL WELLNESS JOURNAL</small>
-    </div>
-    <h1 id="authTitle">Welcome back.</h1>
-    <p class="muted small">Your health journey, all in one space.</p>
+<section id="authScreen">
+  <div class="auth-card">
+    <div class="brand">HEALTH.SPACE</div>
+    <h1>Your little wellness corner 🌷</h1>
+    <p>A gentle space to track your health, celebrate progress and take care of yourself.</p>
 
-    <div id="nameBox" class="hidden">
-      <label>Name</label>
-      <input id="authName" placeholder="Your name">
+    <div class="auth-tabs">
+      <button id="loginTab" class="active" onclick="setAuthMode('login')">Login</button>
+      <button id="signupTab" onclick="setAuthMode('signup')">Sign up</button>
     </div>
 
-    <label>Email</label>
-    <input id="authEmail" type="email" placeholder="Email address">
+    <form id="authForm">
+      <div class="field hidden" id="nameField">
+        <label>Your name</label>
+        <input id="authName" type="text" placeholder="What should we call you?">
+      </div>
 
-    <label>Password</label>
-    <input id="authPassword" type="password" placeholder="Password">
+      <div class="field">
+        <label>Email address</label>
+        <input id="authEmail" type="email" required placeholder="you@example.com">
+      </div>
 
-    <button class="primary" style="width:100%" id="authButton" onclick="authenticate()">Sign in</button>
-    <p id="authMessage" class="small muted"></p>
+      <div class="field">
+        <label>Password</label>
+        <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters">
+      </div>
 
-    <div class="row">
-      <button onclick="toggleAuth()" id="toggleButton">Create account</button>
-      <button onclick="resetPassword()">Forgot password?</button>
-    </div>
+      <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Login to your space</button>
+    </form>
+
+    <button class="btn btn-full" style="margin-top:12px" onclick="resetPassword()">Forgot password?</button>
+    <p id="authMessage" style="font-size:13px"></p>
   </div>
-</div>
+</section>
 
 <div id="app" class="hidden">
-<div class="container">
+  <header class="topbar">
+    <div class="logo">HEALTH.SPACE ♡</div>
+    <div class="top-right">
+      <span class="sync-status" id="syncStatus">● Connected</span>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </header>
 
-<header>
-  <div class="logo">HEALTH.SPACE
-    <small>TRACK · REFLECT · RECOVER</small>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-page="overview" onclick="showPage('overview')"><span>🏡</span> Overview</button>
+      <button class="nav-btn" data-page="daily" onclick="showPage('daily')"><span>🌸</span> Daily check-in</button>
+      <button class="nav-btn" data-page="workouts" onclick="showPage('workouts')"><span>🧘</span> My workouts</button>
+      <button class="nav-btn" data-page="history" onclick="showPage('history')"><span>📊</span> My progress</button>
+      <button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span>⚙️</span> Settings</button>
+    </aside>
+
+    <main class="main">
+
+      <section class="page active" id="overview">
+        <div class="welcome">
+          <h1>Your wellness overview ✨</h1>
+          <p>A little snapshot of your journey. Every small step counts.</p>
+        </div>
+
+        <div class="cards">
+          <div class="stat-card">
+            <div class="stat-label">Latest weight</div>
+            <div class="stat-value" id="statWeight">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Daily steps</div>
+            <div class="stat-value" id="statSteps">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Sleep</div>
+            <div class="stat-value" id="statSleep">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pain level</div>
+            <div class="stat-value" id="statPain">—</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Your little reminder 🌷</h2>
+              <small>Rest and recovery are part of progress.</small>
+            </div>
+          </div>
+          <p id="welcomeDate" class="muted"></p>
+          <button class="btn btn-primary" onclick="showPage('daily')">＋ Daily check-in</button>
+          <button class="btn btn-secondary" onclick="showPage('workouts')">＋ Add workout</button>
+        </div>
+
+        <div class="panel">
+          <h2>Recent daily entries</h2>
+          <div id="recentDaily" class="entry-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Recent workouts</h2>
+          <div id="recentWorkouts" class="entry-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="daily">
+        <div class="welcome">
+          <h1>Daily check-in 🌼</h1>
+          <p>How are you feeling today? Take a moment for yourself.</p>
+        </div>
+
+        <div class="panel">
+          <form id="dailyForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Date</label>
+                <input type="date" id="dailyDate" required>
+              </div>
+              <div class="field">
+                <label>Weight (kg)</label>
+                <input type="number" id="weight" min="0" step="0.1" placeholder="e.g. 55">
+              </div>
+              <div class="field">
+                <label>Steps</label>
+                <input type="number" id="steps" min="0" placeholder="e.g. 5000">
+              </div>
+              <div class="field">
+                <label>Sleep (hours)</label>
+                <input type="number" id="sleep" min="0" max="24" step="0.1" placeholder="e.g. 7">
+              </div>
+              <div class="field">
+                <label>Water (litres)</label>
+                <input type="number" id="water" min="0" step="0.1" placeholder="e.g. 2">
+              </div>
+              <div class="field">
+                <label>Pain level (0–10)</label>
+                <input type="number" id="pain" min="0" max="10" placeholder="0 = none">
+              </div>
+              <div class="field">
+                <label>Energy level (0–10)</label>
+                <input type="number" id="energy" min="0" max="10">
+              </div>
+              <div class="field">
+                <label>Mood (0–10)</label>
+                <input type="number" id="mood" min="0" max="10">
+              </div>
+              <div class="field">
+                <label>Recovery (0–10)</label>
+                <input type="number" id="recovery" min="0" max="10">
+              </div>
+              <div class="field">
+                <label>Cycle / symptoms</label>
+                <input type="text" id="cycle" placeholder="Optional">
+              </div>
+              <div class="field full">
+                <label>Today's notes</label>
+                <textarea id="dailyNotes" placeholder="How was your day? Anything you want to remember..."></textarea>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">Save my check-in ♡</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Daily history</h2>
+          <div id="dailyHistory" class="entry-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="workouts">
+        <div class="welcome">
+          <h1>My workouts 🧘‍♀️</h1>
+          <p>Every movement counts. Keep a little record of what you did.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Add your workout</h2>
+          <p class="muted">Write your complete workout in one place, then add a little note about how it went.</p>
+
+          <form id="workoutForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Date</label>
+                <input type="date" id="workoutDate" required>
+              </div>
+              <div class="field">
+                <label>Workout name</label>
+                <input type="text" id="workoutName" required placeholder="e.g. Full body, Yoga, Leg day">
+              </div>
+              <div class="field full">
+                <label>Whole workout</label>
+                <textarea id="workoutDetails" required placeholder="Write your entire workout here...
+
+Example:
+Squats – 3 sets
+Glute bridges – 3 sets
+Walking – 15 minutes
+Stretching – 5 minutes"></textarea>
+              </div>
+              <div class="field full">
+                <label>A short note ♡</label>
+                <textarea id="workoutNote" style="min-height:75px" placeholder="How did you feel? Any little wins or things to remember?"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save my workout ♡</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>My workout journal</h2>
+            <small id="workoutCount">0 workouts</small>
+          </div>
+          <div id="workoutHistory" class="entry-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="history">
+        <div class="welcome">
+          <h1>Your progress 🌷</h1>
+          <p>Look back at your journey, one day at a time.</p>
+        </div>
+
+        <div class="panel">
+          <h2>View your progress</h2>
+          <div class="field" style="max-width:220px">
+            <label>Time period</label>
+            <select id="chartRange" onchange="renderCharts()">
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="365">Last year</option>
+              <option value="all">All records</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="panel">
+            <h3>Weight journey</h3>
+            <div class="chart-box"><canvas id="weightChart"></canvas></div>
+          </div>
+          <div class="panel">
+            <h3>Daily steps</h3>
+            <div class="chart-box"><canvas id="stepsChart"></canvas></div>
+          </div>
+          <div class="panel">
+            <h3>Pain & energy</h3>
+            <div class="chart-box"><canvas id="painChart"></canvas></div>
+          </div>
+          <div class="panel">
+            <h3>Sleep patterns</h3>
+            <div class="chart-box"><canvas id="sleepChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="welcome">
+          <h1>Your space ⚙️</h1>
+          <p>Manage your account and your wellness records.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Account</h2>
+          <p class="muted" id="accountEmail"></p>
+          <button class="btn btn-secondary" onclick="resetPassword()">Reset password</button>
+        </div>
+
+        <div class="panel">
+          <h2>Your data</h2>
+          <p class="muted">Keep a personal backup of your wellness journal.</p>
+          <button class="btn btn-primary" onclick="exportData()">Download my data</button>
+          <div class="field" style="margin-top:20px">
+            <label>Restore from backup (JSON)</label>
+            <input type="file" id="importFile" accept=".json,application/json">
+          </div>
+          <button class="btn btn-secondary" onclick="importData()">Import backup</button>
+        </div>
+
+        <div class="panel">
+          <h2>Clear records</h2>
+          <p class="muted">This permanently clears your tracker records from your account.</p>
+          <button class="btn btn-danger" onclick="deleteAllData()">Delete all tracker data</button>
+        </div>
+      </section>
+
+    </main>
   </div>
-  <div class="row">
-    <span class="small muted" id="userEmail"></span>
-    <span class="small muted" id="syncStatus">Connecting</span>
-    <button onclick="logout()">Log out</button>
-  </div>
-</header>
 
-<h1>Your space.</h1>
-<p class="muted">Progress is personal. Listen to your body.</p>
-
-<div class="stats">
-  <div class="stat"><strong id="statWeight">—</strong><span>Weight (kg)</span></div>
-  <div class="stat"><strong id="statSteps">—</strong><span>Steps</span></div>
-  <div class="stat"><strong id="statSleep">—</strong><span>Sleep (hours)</span></div>
-  <div class="stat"><strong id="statPain">—</strong><span>Pain / 10</span></div>
+  <nav class="mobile-nav">
+    <button class="nav-btn active" data-page="overview" onclick="showPage('overview')"><span>🏡</span>Home</button>
+    <button class="nav-btn" data-page="daily" onclick="showPage('daily')"><span>🌸</span>Daily</button>
+    <button class="nav-btn" data-page="workouts" onclick="showPage('workouts')"><span>🧘</span>Workouts</button>
+    <button class="nav-btn" data-page="history" onclick="showPage('history')"><span>📊</span>Progress</button>
+    <button class="nav-btn" data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Settings</button>
+  </nav>
 </div>
 
-<nav class="tabs">
-  <button class="active" data-tab="overview">Overview</button>
-  <button data-tab="daily">Daily</button>
-  <button data-tab="workouts">Workouts</button>
-  <button data-tab="history">History</button>
-  <button data-tab="settings">Settings</button>
-</nav>
-
-<section id="overview" class="section active">
-  <div class="card">
-    <div class="row">
-      <h2>Wellness overview</h2>
-      <button class="primary" onclick="showTab('daily')">+ Daily check-in</button>
-    </div>
-    <div id="overviewMessage" class="notice">Start your journey with a daily check-in.</div>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <h3>Recent daily entries</h3>
-      <div id="recentDaily"></div>
-    </div>
-    <div class="card">
-      <h3>Recent workouts</h3>
-      <div id="recentWorkouts"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Weekly averages</h2>
-    <div class="stats">
-      <div class="stat"><strong id="avgSleep">—</strong><span>Sleep</span></div>
-      <div class="stat"><strong id="avgSteps">—</strong><span>Steps</span></div>
-      <div class="stat"><strong id="avgEnergy">—</strong><span>Energy</span></div>
-      <div class="stat"><strong id="avgPain">—</strong><span>Pain</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="daily" class="section">
-  <div class="card">
-    <h2>Daily check-in</h2>
-    <form id="dailyForm">
-      <div class="formgrid">
-        <div><label>Date</label><input id="dDate" type="date" required></div>
-        <div><label>Weight (kg)</label><input id="dWeight" type="number" min="0" step=".1"></div>
-        <div><label>Steps</label><input id="dSteps" type="number" min="0"></div>
-        <div><label>Sleep (hours)</label><input id="dSleep" type="number" min="0" max="24" step=".1"></div>
-        <div><label>Water (litres)</label><input id="dWater" type="number" min="0" step=".1"></div>
-        <div><label>Pain (0–10)</label><input id="dPain" type="number" min="0" max="10"></div>
-        <div><label>Energy (0–10)</label><input id="dEnergy" type="number" min="0" max="10"></div>
-        <div><label>Mood (0–10)</label><input id="dMood" type="number" min="0" max="10"></div>
-        <div><label>Cycle / symptoms</label><input id="dCycle"></div>
-        <div><label>Recovery (0–10)</label><input id="dRecovery" type="number" min="0" max="10"></div>
-      </div>
-      <label>Notes</label>
-      <textarea id="dNotes" placeholder="How are you feeling today?"></textarea>
-      <button class="primary" type="submit">Save entry</button>
-    </form>
-  </div>
-
-  <div class="card">
-    <h2>Daily records</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Date</th><th>Weight</th><th>Steps</th><th>Pain</th><th>Energy</th><th></th></tr></thead>
-        <tbody id="dailyTable"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="workouts" class="section">
-  <div class="card">
-    <h2>Workout tracker</h2>
-    <form id="workoutForm">
-      <div class="formgrid">
-        <div><label>Date</label><input id="wDate" type="date" required></div>
-        <div><label>Exercise</label><input id="wExercise" required></div>
-        <div><label>Sets</label><input id="wSets" type="number" min="1" required></div>
-        <div><label>Reps</label><input id="wReps" type="number" min="1" required></div>
-        <div><label>Load (kg)</label><input id="wLoad" type="number" min="0" step=".5"></div>
-        <div><label>RPE (1–10)</label><input id="wRpe" type="number" min="1" max="10"></div>
-      </div>
-      <label>Notes</label>
-      <textarea id="wNotes"></textarea>
-      <button class="primary" type="submit">Save workout</button>
-    </form>
-  </div>
-
-  <div class="card">
-    <h2>Progress comparison</h2>
-    <label>Select exercise</label>
-    <select id="exerciseSelect" onchange="compareExercise()"></select>
-    <div id="progressResult" class="notice">Add workouts to compare progress.</div>
-  </div>
-
-  <div class="card">
-    <h2>Workout history</h2>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Date</th><th>Exercise</th><th>Sets</th><th>Reps</th><th>Load</th><th>RPE</th><th></th></tr></thead>
-        <tbody id="workoutTable"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section id="history" class="section">
-  <div class="card">
-    <h2>Progress history</h2>
-    <label>Time period</label>
-    <select id="chartRange" onchange="renderCharts()">
-      <option value="30">Last 30 days</option>
-      <option value="90">Last 90 days</option>
-      <option value="365">Last year</option>
-      <option value="all">All records</option>
-    </select>
-  </div>
-  <div class="grid">
-    <div class="card"><h3>Weight</h3><canvas id="weightChart"></canvas></div>
-    <div class="card"><h3>Steps</h3><canvas id="stepsChart"></canvas></div>
-    <div class="card"><h3>Pain and energy</h3><canvas id="painChart"></canvas></div>
-    <div class="card"><h3>Sleep</h3><canvas id="sleepChart"></canvas></div>
-  </div>
-</section>
-
-<section id="settings" class="section">
-  <div class="card">
-    <h2>Account</h2>
-    <p id="settingsEmail" class="muted small"></p>
-    <button onclick="resetPassword()">Reset password</button>
-  </div>
-
-  <div class="card">
-    <h2>Data backup</h2>
-    <button class="primary" onclick="exportData()">Download JSON backup</button>
-    <br><br>
-    <label>Import backup</label>
-    <input type="file" id="importFile" accept=".json">
-    <button onclick="importData()">Import data</button>
-  </div>
-
-  <div class="card">
-    <h2>Delete data</h2>
-    <button class="danger" onclick="clearData()">Delete all records</button>
-  </div>
-
-  <div class="card">
-    <h2>Privacy</h2>
-    <p class="muted small">Your tracking records are stored in your authenticated Supabase account and protected by Row Level Security.</p>
-  </div>
-</section>
-
-<footer>HEALTH.SPACE · Your journey, your pace.</footer>
-</div>
-</div>
-
-<div id="toast"></div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
-const SUPABASE_URL="https://foxlezixydhktenympfb.supabase.co";
-const SUPABASE_KEY="sb_publishable_24Kk45Wuzy8cq2bW4e3qkQ_p3DR7Glv";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+/* SUPABASE CONFIG */
+const SUPABASE_URL = "https://foxlezixydhktenympfb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_24Kk45Wuzy8cq2bW4e3qkQ_p3DR7Glv";
 
-let currentUser=null;
-let tracker={daily:[],workouts:[]};
-let charts={};
-let authMode="login";
-let saveTimer=null;
-let isSaving=false;
-let pendingSave=false;
-let authBusy=false;
-let loadingData=false;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toLocaleDateString("en-CA");
-const id=()=>crypto.randomUUID();
+let currentUser = null;
+let authMode = "login";
+let tracker = { daily: [], workouts: [] };
+let loadingData = false;
+let savingData = false;
+let charts = {};
 
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+const $ = id => document.getElementById(id);
+
+function today() {
+  return new Date().toLocaleDateString("en-CA");
 }
 
-function toast(message){
- $("toast").textContent=message;
- $("toast").style.display="block";
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>$("toast").style.display="none",3000);
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.remove("hidden");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
 }
 
-function sync(message){$("syncStatus").textContent="● "+message;}
-
-function number(id){
- const v=$(id).value;
- return v===""?null:Number(v);
+function setStatus(message) {
+  $("syncStatus").textContent = message;
 }
 
-function showTab(name){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- $(name).classList.add("active");
- document.querySelector(`[data-tab="${name}"]`).classList.add("active");
- if(name==="history")renderCharts();
- if(name==="workouts")populateExercises();
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[c]);
 }
 
-document.querySelectorAll(".tabs button").forEach(b=>{
- b.addEventListener("click",()=>showTab(b.dataset.tab));
+function safeNumber(value) {
+  return value === "" || value == null ? null : Number(value);
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  $("loginTab").classList.toggle("active", mode === "login");
+  $("signupTab").classList.toggle("active", mode === "signup");
+  $("nameField").classList.toggle("hidden", mode !== "signup");
+  $("authSubmit").textContent = mode === "login" ? "Login to your space" : "Create my account";
+  $("authMessage").textContent = "";
+}
+
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("authSubmit").disabled = true;
+  $("authMessage").textContent = "Please wait...";
+
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+
+  try {
+    if (authMode === "signup") {
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: { data: { name: $("authName").value.trim() } }
+      });
+      if (error) throw error;
+
+      if (!data.session) {
+        $("authMessage").textContent = "Account created! Please check your email if verification is enabled.";
+      } else {
+        showToast("Welcome to your wellness space!");
+      }
+    } else {
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    }
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  } finally {
+    $("authSubmit").disabled = false;
+  }
 });
 
-function toggleAuth(){
- authMode=authMode==="login"?"signup":"login";
- $("authTitle").textContent=authMode==="login"?"Welcome back.":"Create your space.";
- $("authButton").textContent=authMode==="login"?"Sign in":"Create account";
- $("toggleButton").textContent=authMode==="login"?"Create account":"Back to sign in";
- $("nameBox").classList.toggle("hidden",authMode!=="signup");
- $("authMessage").textContent="";
-}
-
-async function authenticate(){
- if(authBusy)return;
- const email=$("authEmail").value.trim();
- const password=$("authPassword").value;
- const name=$("authName").value.trim();
-
- if(!email||!password){
-  $("authMessage").textContent="Enter your email and password.";
-  return;
- }
- if(password.length<6){
-  $("authMessage").textContent="Password must have at least 6 characters.";
-  return;
- }
-
- authBusy=true;
- $("authButton").disabled=true;
- $("authMessage").textContent="Please wait...";
-
- try{
-  if(authMode==="signup"){
-   const {data,error}=await db.auth.signUp({
-    email,password,options:{data:{name}}
-   });
-   if(error)throw error;
-   $("authMessage").textContent=data.session?
-    "Account created successfully.":"Account created. Check your email if verification is required.";
-  }else{
-   const {error}=await db.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   $("authMessage").textContent="Signed in successfully.";
+async function resetPassword() {
+  const email = currentUser?.email || $("authEmail").value.trim();
+  if (!email) {
+    showToast("Please enter your email address first.");
+    return;
   }
- }catch(e){
-  $("authMessage").textContent=e.message;
- }finally{
-  authBusy=false;
-  $("authButton").disabled=false;
- }
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: location.origin + location.pathname
+  });
+  if (error) showToast(error.message);
+  else showToast("Password reset email requested.");
 }
 
-async function resetPassword(){
- const email=$("authEmail").value.trim();
- if(!email){toast("Enter your email first.");return;}
- const {error}=await db.auth.resetPasswordForEmail(email,{
-  redirectTo:location.origin+location.pathname
- });
- toast(error?error.message:"Password reset email requested.");
-}
-
-async function logout(){
- if(!confirm("Log out?"))return;
- const {error}=await db.auth.signOut();
- if(error)toast(error.message);
-}
-
-db.auth.onAuthStateChange((event,session)=>{
- if(session?.user){
-  if(currentUser?.id!==session.user.id){
-   currentUser=session.user;
-   enterApp();
+db.auth.onAuthStateChange((event, session) => {
+  if (session?.user) {
+    currentUser = session.user;
+    if (!loadingData) enterApp();
+  } else if (event === "SIGNED_OUT") {
+    currentUser = null;
+    tracker = { daily: [], workouts: [] };
+    $("app").classList.add("hidden");
+    $("authScreen").classList.remove("hidden");
   }
- }else{
-  currentUser=null;
-  tracker={daily:[],workouts:[]};
-  $("app").classList.add("hidden");
-  $("authScreen").classList.remove("hidden");
-  Object.values(charts).forEach(c=>c.destroy());
-  charts={};
- }
 });
 
-async function enterApp(){
- if(loadingData)return;
- loadingData=true;
- $("authScreen").classList.add("hidden");
- $("app").classList.remove("hidden");
- $("userEmail").textContent=currentUser.email;
- $("settingsEmail").textContent=currentUser.email;
- await loadData();
- loadingData=false;
-}
-
-async function loadData(){
- sync("Loading...");
- const {data,error}=await db.from("tracker_data")
-  .select("data").eq("user_id",currentUser.id).maybeSingle();
-
- if(error){
-  sync("Load failed");
-  toast(error.message);
-  return;
- }
-
- tracker={
-  daily:Array.isArray(data?.data?.daily)?data.data.daily:[],
-  workouts:Array.isArray(data?.data?.workouts)?data.data.workouts:[]
- };
- renderAll();
- sync("Cloud synced");
-}
-
-async function saveData(){
- if(!currentUser)return;
- if(isSaving){pendingSave=true;return;}
-
- isSaving=true;
- pendingSave=false;
- sync("Saving...");
-
- try{
-  const {error}=await db.from("tracker_data").upsert({
-   user_id:currentUser.id,
-   data:tracker,
-   updated_at:new Date().toISOString()
-  },{onConflict:"user_id"});
-
-  if(error)throw error;
-  sync("Cloud synced");
- }catch(e){
-  sync("Sync error");
-  toast("Save failed: "+e.message);
- }finally{
-  isSaving=false;
-  if(pendingSave){
-   pendingSave=false;
-   saveData();
+async function initialize() {
+  const { data: { session } } = await db.auth.getSession();
+  if (session?.user) {
+    currentUser = session.user;
+    await enterApp();
   }
- }
 }
 
-function scheduleSave(){
- sync("Changes pending...");
- clearTimeout(saveTimer);
- saveTimer=setTimeout(saveData,700);
-}
+async function enterApp() {
+  if (!currentUser) return;
+  loadingData = true;
+  $("authScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("accountEmail").textContent = currentUser.email || "";
+  $("welcomeDate").textContent = new Date().toLocaleDateString(undefined, {
+    weekday:"long", year:"numeric", month:"long", day:"numeric"
+  });
 
-function dailyValue(){
- return {
-  id:id(),date:$("dDate").value,
-  weight:number("dWeight"),steps:number("dSteps"),
-  sleep:number("dSleep"),water:number("dWater"),
-  pain:number("dPain"),energy:number("dEnergy"),
-  mood:number("dMood"),cycle:$("dCycle").value.trim(),
-  recovery:number("dRecovery"),notes:$("dNotes").value.trim()
- };
-}
-
-$("dailyForm").addEventListener("submit",e=>{
- e.preventDefault();
- const entry=dailyValue();
- const index=tracker.daily.findIndex(x=>x.date===entry.date);
-
- if(index>=0){
-  entry.id=tracker.daily[index].id;
-  tracker.daily[index]=entry;
- }else tracker.daily.push(entry);
-
- tracker.daily.sort((a,b)=>a.date.localeCompare(b.date));
- e.target.reset();
- $("dDate").value=today();
- renderAll();
- scheduleSave();
- toast("Daily entry saved.");
-});
-
-function deleteDaily(entryId){
- if(!confirm("Delete this daily entry?"))return;
- tracker.daily=tracker.daily.filter(x=>x.id!==entryId);
- renderAll();
- scheduleSave();
-}
-
-function renderDaily(){
- const records=[...tracker.daily].sort((a,b)=>b.date.localeCompare(a.date));
-
- $("dailyTable").innerHTML=records.map(d=>`
- <tr>
- <td>${safe(d.date)}</td><td>${d.weight??"—"}</td>
- <td>${d.steps??"—"}</td><td>${d.pain??"—"}</td>
- <td>${d.energy??"—"}</td>
- <td><button class="danger" onclick="deleteDaily('${safe(d.id)}')">Delete</button></td>
- </tr>`).join("")||"<tr><td colspan='6'>No records yet.</td></tr>";
-
- $("recentDaily").innerHTML=records.slice(0,5).map(d=>`
- <div class="entry"><strong>${safe(d.date)}</strong>
- <div class="small muted">Pain: ${d.pain??"—"} · Energy: ${d.energy??"—"} · Sleep: ${d.sleep??"—"} h</div>
- </div>`).join("")||"<p class='muted'>No entries yet.</p>";
-}
-
-$("workoutForm").addEventListener("submit",e=>{
- e.preventDefault();
-
- tracker.workouts.push({
-  id:id(),date:$("wDate").value,
-  exercise:$("wExercise").value.trim(),
-  sets:number("wSets"),reps:number("wReps"),
-  load:number("wLoad")??0,rpe:number("wRpe"),
-  notes:$("wNotes").value.trim()
- });
-
- tracker.workouts.sort((a,b)=>a.date.localeCompare(b.date));
- e.target.reset();
- $("wDate").value=today();
- renderAll();
- scheduleSave();
- toast("Workout saved.");
-});
-
-function deleteWorkout(entryId){
- if(!confirm("Delete this workout?"))return;
- tracker.workouts=tracker.workouts.filter(x=>x.id!==entryId);
- renderAll();
- scheduleSave();
-}
-
-function renderWorkouts(){
- const records=[...tracker.workouts].sort((a,b)=>b.date.localeCompare(a.date));
-
- $("workoutTable").innerHTML=records.map(w=>`
- <tr>
- <td>${safe(w.date)}</td><td>${safe(w.exercise)}</td>
- <td>${w.sets}</td><td>${w.reps}</td><td>${w.load} kg</td>
- <td>${w.rpe??"—"}</td>
- <td><button class="danger" onclick="deleteWorkout('${safe(w.id)}')">Delete</button></td>
- </tr>`).join("")||"<tr><td colspan='7'>No workouts yet.</td></tr>";
-
- $("recentWorkouts").innerHTML=records.slice(0,5).map(w=>`
- <div class="entry"><strong>${safe(w.exercise)}</strong>
- <div class="small muted">${safe(w.date)} · ${w.sets} × ${w.reps} · ${w.load} kg</div>
- </div>`).join("")||"<p class='muted'>No workouts yet.</p>";
-
- populateExercises();
-}
-
-function populateExercises(){
- const select=$("exerciseSelect");
- const previous=select.value;
- const names=[...new Set(tracker.workouts.map(w=>w.exercise))];
-
- select.innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("");
- if(names.includes(previous))select.value=previous;
- compareExercise();
-}
-
-function compareExercise(){
- const name=$("exerciseSelect").value;
- const records=tracker.workouts.filter(w=>w.exercise===name)
-  .sort((a,b)=>b.date.localeCompare(a.date));
-
- if(records.length<2){
-  $("progressResult").textContent="Record an exercise twice to compare progress.";
-  return;
- }
-
- const latest=records[0],previous=records[1];
- const oldVolume=previous.sets*previous.reps*previous.load;
- const newVolume=latest.sets*latest.reps*latest.load;
- const change=newVolume-oldVolume;
-
- $("progressResult").innerHTML=`
- <strong>${safe(name)}</strong><br>
- Previous volume: ${oldVolume} kg-reps<br>
- Latest volume: ${newVolume} kg-reps<br>
- Change: ${change.toFixed(1)} kg-reps<br>
- ${change>0?"Volume increased.":change<0?"Volume decreased.":"Volume unchanged."}`;
-}
-
-function average(values){
- const valid=values.filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v)));
- return valid.length?(valid.reduce((a,b)=>a+Number(b),0)/valid.length).toFixed(1):"—";
-}
-
-function renderOverview(){
- const records=[...tracker.daily].sort((a,b)=>b.date.localeCompare(a.date));
- const latest=records[0];
-
- $("statWeight").textContent=latest?.weight??"—";
- $("statSteps").textContent=latest?.steps??"—";
- $("statSleep").textContent=latest?.sleep??"—";
- $("statPain").textContent=latest?.pain??"—";
-
- $("overviewMessage").textContent=latest?
-  "Latest check-in: "+latest.date+". Remember that recovery is part of progress.":
-  "Your journey starts with your first daily check-in.";
-
- const cutoff=new Date();
- cutoff.setDate(cutoff.getDate()-6);
- const date=cutoff.toLocaleDateString("en-CA");
- const weekly=tracker.daily.filter(d=>d.date>=date);
-
- $("avgSleep").textContent=average(weekly.map(d=>d.sleep));
- $("avgSteps").textContent=average(weekly.map(d=>d.steps));
- $("avgEnergy").textContent=average(weekly.map(d=>d.energy));
- $("avgPain").textContent=average(weekly.map(d=>d.pain));
-}
-
-function chartOptions(){
- return {
-  responsive:true,
-  maintainAspectRatio:true,
-  plugins:{legend:{labels:{color:"#cbd8cc"}}},
-  scales:{
-   x:{ticks:{color:"#829087",maxTicksLimit:7},grid:{color:"#26372b"}},
-   y:{ticks:{color:"#829087"},grid:{color:"#26372b"}}
+  try {
+    await loadData();
+  } finally {
+    loadingData = false;
   }
- };
-}
-
-function drawChart(id,label,records,key){
- if(charts[id])charts[id].destroy();
- const valid=records.filter(d=>d[key]!==null&&d[key]!==undefined);
- charts[id]=new Chart($(id),{
-  type:"line",
-  data:{
-   labels:valid.map(d=>d.date),
-   datasets:[{
-    label,data:valid.map(d=>Number(d[key])),
-    borderColor:"#a8c5a6",
-    backgroundColor:"rgba(157,185,157,.12)",
-    borderWidth:2,tension:.3,fill:true
-   }]
-  },
-  options:chartOptions()
- });
-}
-
-function renderCharts(){
- if(!currentUser)return;
- const range=$("chartRange").value;
- const cutoff=new Date();
- if(range!=="all")cutoff.setDate(cutoff.getDate()-Number(range));
- const minDate=range==="all"?"0000-01-01":cutoff.toLocaleDateString("en-CA");
-
- const records=[...tracker.daily]
-  .filter(d=>d.date>=minDate)
-  .sort((a,b)=>a.date.localeCompare(b.date));
-
- drawChart("weightChart","Weight (kg)",records,"weight");
- drawChart("stepsChart","Steps",records,"steps");
- drawChart("sleepChart","Sleep (hours)",records,"sleep");
-
- if(charts.painChart)charts.painChart.destroy();
- charts.painChart=new Chart($("painChart"),{
-  type:"line",
-  data:{
-   labels:records.map(d=>d.date),
-   datasets:[
-    {label:"Pain",data:records.map(d=>d.pain),borderColor:"#d98b83",spanGaps:true,tension:.3},
-    {label:"Energy",data:records.map(d=>d.energy),borderColor:"#a8c5a6",spanGaps:true,tension:.3}
-   ]
-  },
-  options:chartOptions()
- });
-}
-
-function renderAll(){
- renderOverview();
- renderDaily();
- renderWorkouts();
- renderCharts();
-}
-
-function exportData(){
- const blob=new Blob([JSON.stringify(tracker,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="health-space-backup-"+today()+".json";
- a.click();
- URL.revokeObjectURL(url);
-}
-
-async function importData(){
- const file=$("importFile").files[0];
- if(!file){toast("Choose a backup file.");return;}
- if(!confirm("This replaces your current records. Continue?"))return;
-
- try{
-  const data=JSON.parse(await file.text());
-  if(!Array.isArray(data.daily)||!Array.isArray(data.workouts))
-   throw new Error("Invalid backup file.");
-
-  tracker={daily:data.daily,workouts:data.workouts};
   renderAll();
+}
+
+async function logout() {
+  await db.auth.signOut();
+}
+
+async function loadData() {
+  setStatus("Loading...");
+  const { data, error } = await db.from("tracker_data")
+    .select("data")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    setStatus("Sync issue");
+    console.error(error);
+    showToast("Couldn't load cloud data: " + error.message);
+    return;
+  }
+
+  if (data?.data) {
+    tracker = {
+      daily: Array.isArray(data.data.daily) ? data.data.daily : [],
+      workouts: Array.isArray(data.data.workouts) ? data.data.workouts : []
+    };
+  } else {
+    tracker = { daily: [], workouts: [] };
+  }
+
+  setStatus("● Synced");
+}
+
+async function saveData() {
+  if (!currentUser || loadingData || savingData) return;
+  savingData = true;
+  setStatus("Saving...");
+
+  try {
+    const { error } = await db.from("tracker_data").upsert({
+      user_id: currentUser.id,
+      data: tracker,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+
+    if (error) throw error;
+    setStatus("● Synced");
+  } catch (error) {
+    setStatus("Sync issue");
+    showToast("Save failed: " + error.message);
+  } finally {
+    savingData = false;
+  }
+}
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  $(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === page);
+  });
+
+  if (page === "history") {
+    setTimeout(renderCharts, 100);
+  }
+}
+
+function renderAll() {
+  renderOverview();
+  renderDailyHistory();
+  renderWorkoutHistory();
+  renderCharts();
+}
+
+function renderOverview() {
+  const sorted = [...tracker.daily].sort((a,b) => b.date.localeCompare(a.date));
+  const latest = sorted[0];
+
+  $("statWeight").textContent = latest?.weight != null ? latest.weight + " kg" : "—";
+  $("statSteps").textContent = latest?.steps != null ? Number(latest.steps).toLocaleString() : "—";
+  $("statSleep").textContent = latest?.sleep != null ? latest.sleep + " h" : "—";
+  $("statPain").textContent = latest?.pain != null ? latest.pain + "/10" : "—";
+
+  $("recentDaily").innerHTML = sorted.slice(0,5).map(d => `
+    <div class="entry">
+      <div>
+        <div class="entry-title">${escapeHTML(d.date)}</div>
+        <div class="entry-detail">
+          Pain: ${d.pain ?? "—"} · Energy: ${d.energy ?? "—"} · Sleep: ${d.sleep ?? "—"} h
+        </div>
+      </div>
+      <button class="delete-btn" onclick="deleteDaily('${escapeHTML(d.date)}')">Delete</button>
+    </div>
+  `).join("") || `<div class="empty">No daily check-ins yet. Start with a little check-in 🌷</div>`;
+
+  $("recentWorkouts").innerHTML = [...tracker.workouts]
+    .sort((a,b) => b.date.localeCompare(a.date))
+    .slice(0,5).map(w => workoutCard(w)).join("") ||
+    `<div class="empty">No workouts recorded yet. Your journey starts whenever you're ready ♡</div>`;
+}
+
+$("dailyDate").value = today();
+$("workoutDate").value = today();
+
+$("dailyForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const entry = {
+    date: $("dailyDate").value,
+    weight: safeNumber($("weight").value),
+    steps: safeNumber($("steps").value),
+    sleep: safeNumber($("sleep").value),
+    water: safeNumber($("water").value),
+    pain: safeNumber($("pain").value),
+    energy: safeNumber($("energy").value),
+    mood: safeNumber($("mood").value),
+    recovery: safeNumber($("recovery").value),
+    cycle: $("cycle").value.trim(),
+    notes: $("dailyNotes").value.trim()
+  };
+
+  const index = tracker.daily.findIndex(d => d.date === entry.date);
+  if (index >= 0) tracker.daily[index] = entry;
+  else tracker.daily.push(entry);
+
   await saveData();
-  toast("Backup imported.");
- }catch(e){toast("Import failed: "+e.message);}
+  renderAll();
+  $("dailyForm").reset();
+  $("dailyDate").value = today();
+  showToast("Your check-in has been saved ♡");
+});
+
+function renderDailyHistory() {
+  const sorted = [...tracker.daily].sort((a,b) => b.date.localeCompare(a.date));
+  $("dailyHistory").innerHTML = sorted.map(d => `
+    <div class="entry">
+      <div>
+        <div class="entry-title">${escapeHTML(d.date)}</div>
+        <div class="entry-detail">
+          Weight: ${d.weight ?? "—"} kg · Steps: ${d.steps ?? "—"}<br>
+          Sleep: ${d.sleep ?? "—"} h · Water: ${d.water ?? "—"} L<br>
+          Pain: ${d.pain ?? "—"}/10 · Energy: ${d.energy ?? "—"}/10<br>
+          Mood: ${d.mood ?? "—"}/10 · Recovery: ${d.recovery ?? "—"}/10
+          ${d.cycle ? `<br>Symptoms: ${escapeHTML(d.cycle)}` : ""}
+          ${d.notes ? `<br>Notes: ${escapeHTML(d.notes)}` : ""}
+        </div>
+      </div>
+      <button class="delete-btn" onclick="deleteDaily('${escapeHTML(d.date)}')">Delete</button>
+    </div>
+  `).join("") || `<div class="empty">Your daily journal is waiting for its first entry 🌸</div>`;
 }
 
-async function clearData(){
- if(!confirm("Delete all tracker records?"))return;
- if(!confirm("This cannot be undone. Continue?"))return;
- tracker={daily:[],workouts:[]};
- renderAll();
- await saveData();
- toast("All records deleted.");
+async function deleteDaily(date) {
+  if (!confirm("Delete this daily entry?")) return;
+  tracker.daily = tracker.daily.filter(d => d.date !== date);
+  await saveData();
+  renderAll();
+  showToast("Entry deleted.");
 }
 
-async function init(){
- $("dDate").value=today();
- $("wDate").value=today();
+$("workoutForm").addEventListener("submit", async e => {
+  e.preventDefault();
 
- const {data,error}=await db.auth.getSession();
- if(error){
-  $("authMessage").textContent=error.message;
-  return;
- }
- if(data.session){
-  currentUser=data.session.user;
-  await enterApp();
- }
+  const workout = {
+    id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+    date: $("workoutDate").value,
+    name: $("workoutName").value.trim(),
+    details: $("workoutDetails").value.trim(),
+    note: $("workoutNote").value.trim()
+  };
+
+  tracker.workouts.push(workout);
+  await saveData();
+  renderAll();
+  $("workoutForm").reset();
+  $("workoutDate").value = today();
+  showToast("Workout added to your journal ♡");
+});
+
+function workoutCard(w) {
+  const details = w.details || [
+    w.exercise ? "Exercise: " + w.exercise : "",
+    w.sets ? "Sets: " + w.sets : "",
+    w.reps ? "Reps: " + w.reps : "",
+    w.load ? "Load: " + w.load + " kg" : "",
+    w.rpe ? "Effort: " + w.rpe + "/10" : ""
+  ].filter(Boolean).join("\n");
+
+  return `
+    <div class="entry">
+      <div>
+        <div class="entry-title">${escapeHTML(w.name || w.exercise || "Workout")} · ${escapeHTML(w.date)}</div>
+        <div class="entry-detail">${escapeHTML(details)}</div>
+        ${w.note ? `<div class="entry-detail"><strong>Note:</strong> ${escapeHTML(w.note)}</div>` : ""}
+        ${w.notes && !w.note ? `<div class="entry-detail">${escapeHTML(w.notes)}</div>` : ""}
+      </div>
+      <div class="entry-actions">
+        <button class="delete-btn" onclick="deleteWorkout('${escapeHTML(w.id || "")}')">Delete</button>
+      </div>
+    </div>
+  `;
 }
-init();
+
+function renderWorkoutHistory() {
+  const sorted = [...tracker.workouts].sort((a,b) => b.date.localeCompare(a.date));
+  $("workoutCount").textContent = sorted.length + (sorted.length === 1 ? " workout" : " workouts");
+  $("workoutHistory").innerHTML = sorted.map(workoutCard).join("") ||
+    `<div class="empty">No workouts recorded yet. Add your first one whenever you feel ready 🌷</div>`;
+}
+
+async function deleteWorkout(id) {
+  if (!confirm("Delete this workout?")) return;
+  tracker.workouts = tracker.workouts.filter(w => w.id !== id);
+  await saveData();
+  renderAll();
+  showToast("Workout deleted.");
+}
+
+function renderCharts() {
+  if (typeof Chart === "undefined") return;
+
+  const range = $("chartRange")?.value || "30";
+  let records = [...tracker.daily].sort((a,b) => a.date.localeCompare(b.date));
+
+  if (range !== "all") {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - Number(range));
+    const cutoffDate = cutoff.toLocaleDateString("en-CA");
+    records = records.filter(d => d.date >= cutoffDate);
+  }
+
+  const labels = records.map(d => d.date);
+  const definitions = [
+    { id:"weightChart", label:"Weight (kg)", key:"weight" },
+    { id:"stepsChart", label:"Steps", key:"steps" },
+    { id:"sleepChart", label:"Sleep (hours)", key:"sleep" }
+  ];
+
+  definitions.forEach(def => {
+    makeChart(def.id, {
+      type:"line",
+      data:{
+        labels,
+        datasets:[{
+          label:def.label,
+          data:records.map(d => d[def.key]),
+          borderColor:"#a6bfa9",
+          backgroundColor:"rgba(166,191,169,.18)",
+          fill:true,
+          tension:.35,
+          spanGaps:true
+        }]
+      }
+    });
+  });
+
+  makeChart("painChart", {
+    type:"line",
+    data:{
+      labels,
+      datasets:[
+        {
+          label:"Pain",
+          data:records.map(d => d.pain),
+          borderColor:"#d99aaa",
+          tension:.35,
+          spanGaps:true
+        },
+        {
+          label:"Energy",
+          data:records.map(d => d.energy),
+          borderColor:"#91a9c4",
+          tension:.35,
+          spanGaps:true
+        }
+      ]
+    },
+    options:{ scales:{ y:{ min:0, max:10 } } }
+  });
+}
+
+function makeChart(id, config) {
+  const canvas = $(id);
+  if (!canvas) return;
+  if (charts[id]) charts[id].destroy();
+
+  charts[id] = new Chart(canvas, {
+    ...config,
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{ legend:{ labels:{ usePointStyle:true, boxWidth:8 } } },
+      scales:{ y:{ beginAtZero:true }, ...(config.options?.scales || {}) },
+      ...(config.options || {})
+    }
+  });
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(tracker, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "health-space-backup-" + today() + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Your backup is ready!");
+}
+
+async function importData() {
+  const file = $("importFile").files[0];
+  if (!file) return showToast("Choose a JSON backup first.");
+
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!Array.isArray(parsed.daily) || !Array.isArray(parsed.workouts)) {
+      throw new Error("This file doesn't look like a HEALTH.SPACE backup.");
+    }
+
+    if (!confirm("Import this backup? It will replace your current tracker records.")) return;
+
+    tracker = { daily: parsed.daily, workouts: parsed.workouts };
+    await saveData();
+    renderAll();
+    $("importFile").value = "";
+    showToast("Backup imported successfully!");
+  } catch (error) {
+    showToast(error.message || "Unable to import file.");
+  }
+}
+
+async function deleteAllData() {
+  if (!confirm("Are you sure you want to permanently delete all your daily entries and workouts?")) return;
+  if (!confirm("This cannot be undone. Continue?")) return;
+
+  tracker = { daily: [], workouts: [] };
+  await saveData();
+  renderAll();
+  showToast("Your tracker records have been cleared.");
+}
+
+initialize();
 </script>
 </body>
 </html>
