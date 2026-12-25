@@ -13,409 +13,427 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-  --bg: #fbf8f5;
-  --surface: #fffdfb;
-  --pink: #f4dce3;
-  --pink-dark: #d99aaa;
-  --lavender: #e9e2f4;
-  --sage: #dce9df;
-  --sage-dark: #779783;
-  --peach: #f8e5d7;
-  --yellow: #f7edcf;
-  --text: #514b50;
-  --muted: #948991;
-  --border: #eee6e5;
-  --shadow: 0 8px 28px rgba(105, 79, 91, .07);
+  color-scheme: light;
+  --bg:#fbf8f5;
+  --surface:#fffdfb;
+  --pink:#f4dce3;
+  --pink-dark:#d99aaa;
+  --lavender:#e9e2f4;
+  --sage:#dce9df;
+  --sage-dark:#779783;
+  --peach:#f8e5d7;
+  --yellow:#f7edcf;
+  --text:#514b50;
+  --muted:#948991;
+  --border:#eee6e5;
+  --shadow:0 8px 28px rgba(105,79,91,.07);
 }
 
-* { box-sizing: border-box; }
+body.dark-theme {
+  color-scheme: dark;
+  --bg:#17231e;
+  --surface:#22332b;
+  --pink:#503943;
+  --pink-dark:#d99aaa;
+  --lavender:#39334c;
+  --sage:#344a3d;
+  --sage-dark:#b0cbb5;
+  --peach:#4b3b32;
+  --yellow:#4c4632;
+  --text:#eee9e5;
+  --muted:#b2aaa9;
+  --border:#394a40;
+  --shadow:0 8px 28px rgba(0,0,0,.18);
+}
+
+* {box-sizing:border-box}
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  transition:background .25s,color .25s;
 }
 
-button, input, textarea, select { font: inherit; }
-
-button { cursor: pointer; }
-
-h1, h2, h3 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:600;
 }
-
-h1 { font-size: 32px; margin: 0; }
-h2 { font-size: 25px; margin: 0 0 8px; }
-h3 { font-size: 19px; margin: 0 0 12px; }
-
-p { line-height: 1.6; }
-
-small, .muted { color: var(--muted); }
-
-.hidden { display: none !important; }
+h1 {font-size:32px;margin:0}
+h2 {font-size:25px;margin:0 0 8px}
+h3 {font-size:19px;margin:0 0 12px}
+p {line-height:1.6}
+small,.muted {color:var(--muted)}
+.hidden {display:none!important}
 
 #authScreen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
   background:
-    radial-gradient(circle at 15% 15%, #f4dce3 0, transparent 32%),
-    radial-gradient(circle at 90% 85%, #e9e2f4 0, transparent 32%),
+    radial-gradient(circle at 15% 15%,var(--pink),transparent 32%),
+    radial-gradient(circle at 90% 85%,var(--lavender),transparent 32%),
     var(--bg);
 }
 
 .auth-card {
-  width: 100%;
-  max-width: 420px;
-  background: var(--surface);
-  padding: 38px;
-  border-radius: 25px;
-  box-shadow: var(--shadow);
+  width:100%;
+  max-width:420px;
+  background:var(--surface);
+  padding:38px;
+  border-radius:25px;
+  box-shadow:var(--shadow);
 }
 
 .brand {
-  color: var(--sage-dark);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  color:var(--sage-dark);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:3px;
 }
 
-.auth-card h1 {
-  margin: 15px 0 8px;
-  font-size: 36px;
-}
-
-.auth-card p { color: var(--muted); }
+.auth-card h1 {margin:15px 0 8px;font-size:36px}
+.auth-card p {color:var(--muted)}
 
 .auth-tabs {
-  display: flex;
-  gap: 8px;
-  margin: 24px 0;
+  display:flex;
+  gap:8px;
+  margin:24px 0;
 }
 
 .auth-tabs button {
-  flex: 1;
-  padding: 11px;
-  border: 0;
-  border-radius: 12px;
-  background: #f5f0ef;
-  color: var(--muted);
+  flex:1;
+  padding:11px;
+  border:0;
+  border-radius:12px;
+  background:#f5f0ef;
+  color:#948991;
+}
+
+body.dark-theme .auth-tabs button {
+  background:#34443b;
+  color:var(--text);
 }
 
 .auth-tabs button.active {
-  background: var(--pink);
-  color: var(--text);
+  background:var(--pink);
+  color:var(--text);
 }
 
-.field { margin-bottom: 16px; }
-
+.field {margin-bottom:16px}
 .field label {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 13px;
-  font-weight: 600;
+  display:block;
+  margin-bottom:7px;
+  font-size:13px;
+  font-weight:600;
 }
 
-input, textarea, select {
-  width: 100%;
-  padding: 13px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--text);
-  outline: none;
+input,textarea,select {
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--text);
+  outline:none;
 }
 
-input:focus, textarea:focus, select:focus {
-  border-color: var(--pink-dark);
-  box-shadow: 0 0 0 3px rgba(217,154,170,.12);
+input:focus,textarea:focus,select:focus {
+  border-color:var(--pink-dark);
+  box-shadow:0 0 0 3px rgba(217,154,170,.12);
 }
 
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
+textarea {min-height:100px;resize:vertical}
 
 .btn {
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 18px;
-  font-weight: 600;
-  background: var(--sage);
-  color: #526c5b;
-  transition: .2s;
+  border:0;
+  border-radius:12px;
+  padding:12px 18px;
+  font-weight:600;
+  background:var(--sage);
+  color:var(--text);
+  transition:.2s;
 }
 
-.btn:hover { transform: translateY(-1px); }
+.btn:hover {transform:translateY(-1px)}
+.btn-primary {background:var(--pink);color:var(--text)}
+.btn-secondary {background:var(--lavender);color:var(--text)}
+.btn-danger {background:#f7e2e2;color:#a15d65}
+.btn-full {width:100%}
 
-.btn-primary {
-  background: var(--pink);
-  color: #805b68;
+body.dark-theme .btn-primary {
+  background:#674956;
+  color:#fff0f2;
+}
+body.dark-theme .btn-secondary {
+  background:#413a53;
+  color:#eee5ff;
+}
+body.dark-theme .btn-danger {
+  background:#593b40;
+  color:#ffd9df;
 }
 
-.btn-secondary {
-  background: var(--lavender);
-  color: #6d6080;
-}
-
-.btn-danger {
-  background: #f7e2e2;
-  color: #a15d65;
-}
-
-.btn-full { width: 100%; }
-
-#app { min-height: 100vh; }
+#app {min-height:100vh}
 
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 17px 5%;
-  background: rgba(255,253,251,.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 5%;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
 }
 
 .logo {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--sage-dark);
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--sage-dark);
 }
 
 .top-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.sync-status {
-  font-size: 12px;
-  color: var(--sage-dark);
+.sync-status {font-size:12px;color:var(--sage-dark)}
+
+.theme-toggle {
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:30px;
+  padding:9px 13px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
 }
+
+.theme-toggle:hover {transform:translateY(-1px)}
 
 .layout {
-  display: flex;
-  max-width: 1450px;
-  margin: auto;
+  display:flex;
+  max-width:1450px;
+  margin:auto;
 }
 
 .sidebar {
-  width: 220px;
-  padding: 28px 18px;
-  flex-shrink: 0;
+  width:220px;
+  padding:28px 18px;
+  flex-shrink:0;
 }
 
 .nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 15px;
-  margin-bottom: 7px;
-  border: 0;
-  border-radius: 13px;
-  background: transparent;
-  color: var(--muted);
-  text-align: left;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px 15px;
+  margin-bottom:7px;
+  border:0;
+  border-radius:13px;
+  background:transparent;
+  color:var(--muted);
+  text-align:left;
 }
 
-.nav-btn:hover, .nav-btn.active {
-  background: var(--pink);
-  color: #805b68;
+.nav-btn:hover,.nav-btn.active {
+  background:var(--pink);
+  color:var(--text);
 }
 
 .main {
-  flex: 1;
-  min-width: 0;
-  padding: 32px 35px 70px;
+  flex:1;
+  min-width:0;
+  padding:32px 35px 70px;
 }
 
-.page { display: none; }
-.page.active { display: block; }
+.page {display:none}
+.page.active {display:block}
 
-.welcome {
-  margin-bottom: 27px;
-}
-
-.welcome p {
-  color: var(--muted);
-  margin-top: 8px;
-}
+.welcome {margin-bottom:27px}
+.welcome p {color:var(--muted);margin-top:8px}
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin: 22px 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin:22px 0;
 }
 
 .stat-card {
-  padding: 20px;
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  padding:20px;
+  border-radius:18px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
 }
 
-.stat-card:nth-child(1) { background: #f8e8ec; }
-.stat-card:nth-child(2) { background: #e8eee6; }
-.stat-card:nth-child(3) { background: #eee9f6; }
-.stat-card:nth-child(4) { background: #faeddf; }
+.stat-card:nth-child(1) {background:#f8e8ec}
+.stat-card:nth-child(2) {background:#e8eee6}
+.stat-card:nth-child(3) {background:#eee9f6}
+.stat-card:nth-child(4) {background:#faeddf}
 
-.stat-label {
-  font-size: 12px;
-  color: var(--muted);
-}
+body.dark-theme .stat-card:nth-child(1) {background:#493640}
+body.dark-theme .stat-card:nth-child(2) {background:#30473a}
+body.dark-theme .stat-card:nth-child(3) {background:#3c354d}
+body.dark-theme .stat-card:nth-child(4) {background:#4b3c32}
 
+.stat-label {font-size:12px;color:var(--muted)}
 .stat-value {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  margin-top: 8px;
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  margin-top:8px;
 }
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 19px;
-  padding: 23px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
 }
 
 .panel-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
 }
 
 .form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 16px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:0 16px;
 }
 
-.full { grid-column: 1 / -1; }
+.full {grid-column:1/-1}
 
-.entry-list {
-  display: grid;
-  gap: 12px;
-}
+.entry-list {display:grid;gap:12px}
 
 .entry {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 15px;
-  padding: 15px;
-  background: #fcf8f7;
-  border-radius: 13px;
-  border: 1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  padding:15px;
+  background:var(--bg);
+  border-radius:13px;
+  border:1px solid var(--border);
 }
 
-.entry-title { font-weight: 700; }
+.entry-title {font-weight:700}
 .entry-detail {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 5px;
-  line-height: 1.6;
-  white-space: pre-wrap;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:5px;
+  line-height:1.6;
+  white-space:pre-wrap;
 }
 
-.entry-actions { display: flex; gap: 7px; }
+.entry-actions {display:flex;gap:7px}
 
 .delete-btn {
-  border: 0;
-  background: #f7e2e2;
-  color: #a15d65;
-  border-radius: 9px;
-  padding: 7px 10px;
+  border:0;
+  background:#f7e2e2;
+  color:#a15d65;
+  border-radius:9px;
+  padding:7px 10px;
 }
 
-.chart-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.chart-box {
-  min-width: 0;
-  height: 260px;
+body.dark-theme .delete-btn {
+  background:#593b40;
+  color:#ffd9df;
 }
 
 .empty {
-  text-align: center;
-  padding: 24px;
-  color: var(--muted);
-  background: #fcf8f7;
-  border-radius: 13px;
+  text-align:center;
+  padding:24px;
+  color:var(--muted);
+  background:var(--bg);
+  border-radius:13px;
 }
+
+.chart-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.chart-box {min-width:0;height:260px}
 
 .toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #536b5c;
-  color: white;
-  padding: 12px 20px;
-  border-radius: 12px;
-  z-index: 50;
-  box-shadow: var(--shadow);
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--sage-dark);
+  color:white;
+  padding:12px 20px;
+  border-radius:12px;
+  z-index:50;
+  box-shadow:var(--shadow);
 }
 
-.mobile-nav { display: none; }
+.mobile-nav {display:none}
 
-@media(max-width: 900px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .sidebar { width: 185px; }
-  .main { padding: 25px 20px; }
+@media(max-width:900px) {
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .sidebar {width:185px}
+  .main {padding:25px 20px}
 }
 
-@media(max-width: 650px) {
-  .topbar { padding: 14px 17px; }
-  .logo { font-size: 16px; }
-  .sidebar { display: none; }
-  .main { padding: 23px 15px 100px; }
-  h1 { font-size: 27px; }
-  .cards { gap: 10px; }
-  .stat-card { padding: 15px; }
-  .stat-value { font-size: 23px; }
-  .form-grid, .chart-grid { grid-template-columns: 1fr; }
-  .full { grid-column: auto; }
+@media(max-width:650px) {
+  .topbar {padding:14px 12px}
+  .logo {font-size:15px}
+  .top-right {gap:6px}
+  .sync-status {display:none}
+  .theme-toggle {padding:8px;font-size:12px}
+  .topbar .btn {padding:9px 11px;font-size:12px}
+  .sidebar {display:none}
+  .main {padding:23px 15px 100px}
+  h1 {font-size:27px}
+  .cards {gap:10px}
+  .stat-card {padding:15px}
+  .stat-value {font-size:23px}
+  .form-grid,.chart-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
   .mobile-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    justify-content: space-around;
-    padding: 10px 3px;
-    background: rgba(255,253,251,.97);
-    border-top: 1px solid var(--border);
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:20;
+    justify-content:space-around;
+    padding:10px 3px;
+    background:var(--surface);
+    border-top:1px solid var(--border);
   }
   .mobile-nav .nav-btn {
-    width: auto;
-    flex-direction: column;
-    gap: 3px;
-    font-size: 10px;
-    padding: 8px 9px;
-    margin: 0;
+    width:auto;
+    flex-direction:column;
+    gap:3px;
+    font-size:10px;
+    padding:8px 9px;
+    margin:0;
   }
-  .mobile-nav .nav-btn span:first-child { font-size: 17px; }
-  .entry { flex-direction: column; }
-  .entry-actions { align-self: flex-end; }
-  .auth-card { padding: 27px 22px; }
+  .mobile-nav .nav-btn span:first-child {font-size:17px}
+  .entry {flex-direction:column}
+  .entry-actions {align-self:flex-end}
+  .auth-card {padding:27px 22px}
 }
 </style>
 </head>
@@ -438,17 +456,14 @@ textarea {
         <label>Your name</label>
         <input id="authName" type="text" placeholder="What should we call you?">
       </div>
-
       <div class="field">
         <label>Email address</label>
         <input id="authEmail" type="email" required placeholder="you@example.com">
       </div>
-
       <div class="field">
         <label>Password</label>
         <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters">
       </div>
-
       <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Login to your space</button>
     </form>
 
@@ -462,6 +477,7 @@ textarea {
     <div class="logo">HEALTH.SPACE ♡</div>
     <div class="top-right">
       <span class="sync-status" id="syncStatus">● Connected</span>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
       <button class="btn btn-secondary" onclick="logout()">Logout</button>
     </div>
   </header>
@@ -683,6 +699,12 @@ Stretching – 5 minutes"></textarea>
         </div>
 
         <div class="panel">
+          <h2>Appearance</h2>
+          <p class="muted">Choose the look that feels comfortable to you.</p>
+          <button class="theme-toggle" onclick="toggleTheme()">☀️ / 🌙 Switch theme</button>
+        </div>
+
+        <div class="panel">
           <h2>Account</h2>
           <p class="muted" id="accountEmail"></p>
           <button class="btn btn-secondary" onclick="resetPassword()">Reset password</button>
@@ -729,15 +751,63 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let authMode = "login";
-let tracker = { daily: [], workouts: [] };
+let tracker = {daily:[],workouts:[]};
 let loadingData = false;
 let savingData = false;
 let charts = {};
 
+/* THEME */
+function applyTheme(theme) {
+  document.body.classList.toggle("dark-theme",theme === "dark");
+  const button = document.getElementById("themeToggle");
+
+  if(button) {
+    button.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  }
+
+  try {
+    localStorage.setItem("healthSpaceTheme",theme);
+  } catch(error) {
+    console.warn("Theme preference could not be saved.",error);
+  }
+
+  Object.values(charts).forEach(chart => {
+    if(chart) {
+      chart.options.plugins.legend.labels.color =
+        theme === "dark" ? "#eee9e5" : "#514b50";
+      chart.options.scales.x.ticks.color =
+        theme === "dark" ? "#b2aaa9" : "#948991";
+      chart.options.scales.y.ticks.color =
+        theme === "dark" ? "#b2aaa9" : "#948991";
+      chart.options.scales.x.grid.color =
+        theme === "dark" ? "#394a40" : "#eee6e5";
+      chart.options.scales.y.grid.color =
+        theme === "dark" ? "#394a40" : "#eee6e5";
+      chart.update();
+    }
+  });
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.contains("dark-theme");
+  applyTheme(isDark ? "light" : "dark");
+}
+
+function loadTheme() {
+  let savedTheme = "light";
+  try {
+    savedTheme = localStorage.getItem("healthSpaceTheme") || "light";
+  } catch(error) {}
+  applyTheme(savedTheme);
+}
+
+/* GENERAL */
 const $ = id => document.getElementById(id);
 
 function today() {
-  return new Date().toLocaleDateString("en-CA");
+  const d = new Date();
+  const offset = d.getTimezoneOffset();
+  return new Date(d.getTime() - offset*60000).toISOString().slice(0,10);
 }
 
 function showToast(message) {
@@ -745,7 +815,7 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.remove("hidden");
   clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+  window.toastTimer = setTimeout(() => toast.classList.add("hidden"),2800);
 }
 
 function setStatus(message) {
@@ -753,8 +823,8 @@ function setStatus(message) {
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  return String(value ?? "").replace(/[&<>"']/g,c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
 
@@ -762,16 +832,18 @@ function safeNumber(value) {
   return value === "" || value == null ? null : Number(value);
 }
 
+/* AUTHENTICATION */
 function setAuthMode(mode) {
   authMode = mode;
-  $("loginTab").classList.toggle("active", mode === "login");
-  $("signupTab").classList.toggle("active", mode === "signup");
-  $("nameField").classList.toggle("hidden", mode !== "signup");
-  $("authSubmit").textContent = mode === "login" ? "Login to your space" : "Create my account";
+  $("loginTab").classList.toggle("active",mode === "login");
+  $("signupTab").classList.toggle("active",mode === "signup");
+  $("nameField").classList.toggle("hidden",mode !== "signup");
+  $("authSubmit").textContent =
+    mode === "login" ? "Login to your space" : "Create my account";
   $("authMessage").textContent = "";
 }
 
-$("authForm").addEventListener("submit", async e => {
+$("authForm").addEventListener("submit",async e => {
   e.preventDefault();
   $("authSubmit").disabled = true;
   $("authMessage").textContent = "Please wait...";
@@ -780,24 +852,24 @@ $("authForm").addEventListener("submit", async e => {
   const password = $("authPassword").value;
 
   try {
-    if (authMode === "signup") {
-      const { data, error } = await db.auth.signUp({
-        email,
-        password,
-        options: { data: { name: $("authName").value.trim() } }
+    if(authMode === "signup") {
+      const {data,error} = await db.auth.signUp({
+        email,password,
+        options:{data:{name:$("authName").value.trim()}}
       });
-      if (error) throw error;
+      if(error) throw error;
 
-      if (!data.session) {
-        $("authMessage").textContent = "Account created! Please check your email if verification is enabled.";
+      if(!data.session) {
+        $("authMessage").textContent =
+          "Account created! Please check your email if verification is enabled.";
       } else {
         showToast("Welcome to your wellness space!");
       }
     } else {
-      const { error } = await db.auth.signInWithPassword({ email, password });
-      if (error) throw error;
+      const {error} = await db.auth.signInWithPassword({email,password});
+      if(error) throw error;
     }
-  } catch (error) {
+  } catch(error) {
     $("authMessage").textContent = error.message;
   } finally {
     $("authSubmit").disabled = false;
@@ -806,45 +878,51 @@ $("authForm").addEventListener("submit", async e => {
 
 async function resetPassword() {
   const email = currentUser?.email || $("authEmail").value.trim();
-  if (!email) {
+
+  if(!email) {
     showToast("Please enter your email address first.");
     return;
   }
-  const { error } = await db.auth.resetPasswordForEmail(email, {
-    redirectTo: location.origin + location.pathname
+
+  const {error} = await db.auth.resetPasswordForEmail(email,{
+    redirectTo:location.origin + location.pathname
   });
-  if (error) showToast(error.message);
+
+  if(error) showToast(error.message);
   else showToast("Password reset email requested.");
 }
 
-db.auth.onAuthStateChange((event, session) => {
-  if (session?.user) {
+db.auth.onAuthStateChange((event,session) => {
+  if(session?.user) {
     currentUser = session.user;
-    if (!loadingData) enterApp();
-  } else if (event === "SIGNED_OUT") {
+    if(!loadingData) enterApp();
+  } else if(event === "SIGNED_OUT") {
     currentUser = null;
-    tracker = { daily: [], workouts: [] };
+    tracker = {daily:[],workouts:[]};
     $("app").classList.add("hidden");
     $("authScreen").classList.remove("hidden");
   }
 });
 
 async function initialize() {
-  const { data: { session } } = await db.auth.getSession();
-  if (session?.user) {
+  loadTheme();
+  const {data:{session}} = await db.auth.getSession();
+
+  if(session?.user) {
     currentUser = session.user;
     await enterApp();
   }
 }
 
 async function enterApp() {
-  if (!currentUser) return;
+  if(!currentUser) return;
+
   loadingData = true;
   $("authScreen").classList.add("hidden");
   $("app").classList.remove("hidden");
   $("accountEmail").textContent = currentUser.email || "";
-  $("welcomeDate").textContent = new Date().toLocaleDateString(undefined, {
-    weekday:"long", year:"numeric", month:"long", day:"numeric"
+  $("welcomeDate").textContent = new Date().toLocaleDateString(undefined,{
+    weekday:"long",year:"numeric",month:"long",day:"numeric"
   });
 
   try {
@@ -852,6 +930,7 @@ async function enterApp() {
   } finally {
     loadingData = false;
   }
+
   renderAll();
 }
 
@@ -859,47 +938,50 @@ async function logout() {
   await db.auth.signOut();
 }
 
+/* CLOUD DATA */
 async function loadData() {
   setStatus("Loading...");
-  const { data, error } = await db.from("tracker_data")
+
+  const {data,error} = await db.from("tracker_data")
     .select("data")
-    .eq("user_id", currentUser.id)
+    .eq("user_id",currentUser.id)
     .maybeSingle();
 
-  if (error) {
+  if(error) {
     setStatus("Sync issue");
     console.error(error);
     showToast("Couldn't load cloud data: " + error.message);
     return;
   }
 
-  if (data?.data) {
+  if(data?.data) {
     tracker = {
-      daily: Array.isArray(data.data.daily) ? data.data.daily : [],
-      workouts: Array.isArray(data.data.workouts) ? data.data.workouts : []
+      daily:Array.isArray(data.data.daily) ? data.data.daily : [],
+      workouts:Array.isArray(data.data.workouts) ? data.data.workouts : []
     };
   } else {
-    tracker = { daily: [], workouts: [] };
+    tracker = {daily:[],workouts:[]};
   }
 
   setStatus("● Synced");
 }
 
 async function saveData() {
-  if (!currentUser || loadingData || savingData) return;
+  if(!currentUser || loadingData || savingData) return;
+
   savingData = true;
   setStatus("Saving...");
 
   try {
-    const { error } = await db.from("tracker_data").upsert({
-      user_id: currentUser.id,
-      data: tracker,
-      updated_at: new Date().toISOString()
-    }, { onConflict: "user_id" });
+    const {error} = await db.from("tracker_data").upsert({
+      user_id:currentUser.id,
+      data:tracker,
+      updated_at:new Date().toISOString()
+    },{onConflict:"user_id"});
 
-    if (error) throw error;
+    if(error) throw error;
     setStatus("● Synced");
-  } catch (error) {
+  } catch(error) {
     setStatus("Sync issue");
     showToast("Save failed: " + error.message);
   } finally {
@@ -907,19 +989,21 @@ async function saveData() {
   }
 }
 
+/* NAVIGATION */
 function showPage(page) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   $(page).classList.add("active");
 
   document.querySelectorAll(".nav-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === page);
+    b.classList.toggle("active",b.dataset.page === page);
   });
 
-  if (page === "history") {
-    setTimeout(renderCharts, 100);
+  if(page === "history") {
+    setTimeout(renderCharts,100);
   }
 }
 
+/* DASHBOARD */
 function renderAll() {
   renderOverview();
   renderDailyHistory();
@@ -950,32 +1034,34 @@ function renderOverview() {
 
   $("recentWorkouts").innerHTML = [...tracker.workouts]
     .sort((a,b) => b.date.localeCompare(a.date))
-    .slice(0,5).map(w => workoutCard(w)).join("") ||
+    .slice(0,5).map(workoutCard).join("") ||
     `<div class="empty">No workouts recorded yet. Your journey starts whenever you're ready ♡</div>`;
 }
 
+/* DAILY TRACKER */
 $("dailyDate").value = today();
 $("workoutDate").value = today();
 
-$("dailyForm").addEventListener("submit", async e => {
+$("dailyForm").addEventListener("submit",async e => {
   e.preventDefault();
 
   const entry = {
-    date: $("dailyDate").value,
-    weight: safeNumber($("weight").value),
-    steps: safeNumber($("steps").value),
-    sleep: safeNumber($("sleep").value),
-    water: safeNumber($("water").value),
-    pain: safeNumber($("pain").value),
-    energy: safeNumber($("energy").value),
-    mood: safeNumber($("mood").value),
-    recovery: safeNumber($("recovery").value),
-    cycle: $("cycle").value.trim(),
-    notes: $("dailyNotes").value.trim()
+    date:$("dailyDate").value,
+    weight:safeNumber($("weight").value),
+    steps:safeNumber($("steps").value),
+    sleep:safeNumber($("sleep").value),
+    water:safeNumber($("water").value),
+    pain:safeNumber($("pain").value),
+    energy:safeNumber($("energy").value),
+    mood:safeNumber($("mood").value),
+    recovery:safeNumber($("recovery").value),
+    cycle:$("cycle").value.trim(),
+    notes:$("dailyNotes").value.trim()
   };
 
   const index = tracker.daily.findIndex(d => d.date === entry.date);
-  if (index >= 0) tracker.daily[index] = entry;
+
+  if(index >= 0) tracker.daily[index] = entry;
   else tracker.daily.push(entry);
 
   await saveData();
@@ -987,6 +1073,7 @@ $("dailyForm").addEventListener("submit", async e => {
 
 function renderDailyHistory() {
   const sorted = [...tracker.daily].sort((a,b) => b.date.localeCompare(a.date));
+
   $("dailyHistory").innerHTML = sorted.map(d => `
     <div class="entry">
       <div>
@@ -1006,22 +1093,24 @@ function renderDailyHistory() {
 }
 
 async function deleteDaily(date) {
-  if (!confirm("Delete this daily entry?")) return;
+  if(!confirm("Delete this daily entry?")) return;
+
   tracker.daily = tracker.daily.filter(d => d.date !== date);
   await saveData();
   renderAll();
   showToast("Entry deleted.");
 }
 
-$("workoutForm").addEventListener("submit", async e => {
+/* WORKOUT JOURNAL */
+$("workoutForm").addEventListener("submit",async e => {
   e.preventDefault();
 
   const workout = {
-    id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
-    date: $("workoutDate").value,
-    name: $("workoutName").value.trim(),
-    details: $("workoutDetails").value.trim(),
-    note: $("workoutNote").value.trim()
+    id:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+    date:$("workoutDate").value,
+    name:$("workoutName").value.trim(),
+    details:$("workoutDetails").value.trim(),
+    note:$("workoutNote").value.trim()
   };
 
   tracker.workouts.push(workout);
@@ -1058,41 +1147,48 @@ function workoutCard(w) {
 
 function renderWorkoutHistory() {
   const sorted = [...tracker.workouts].sort((a,b) => b.date.localeCompare(a.date));
-  $("workoutCount").textContent = sorted.length + (sorted.length === 1 ? " workout" : " workouts");
+
+  $("workoutCount").textContent = sorted.length +
+    (sorted.length === 1 ? " workout" : " workouts");
+
   $("workoutHistory").innerHTML = sorted.map(workoutCard).join("") ||
     `<div class="empty">No workouts recorded yet. Add your first one whenever you feel ready 🌷</div>`;
 }
 
 async function deleteWorkout(id) {
-  if (!confirm("Delete this workout?")) return;
+  if(!confirm("Delete this workout?")) return;
+
   tracker.workouts = tracker.workouts.filter(w => w.id !== id);
   await saveData();
   renderAll();
   showToast("Workout deleted.");
 }
 
+/* CHARTS */
 function renderCharts() {
-  if (typeof Chart === "undefined") return;
+  if(typeof Chart === "undefined") return;
 
   const range = $("chartRange")?.value || "30";
   let records = [...tracker.daily].sort((a,b) => a.date.localeCompare(b.date));
 
-  if (range !== "all") {
+  if(range !== "all") {
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - Number(range));
-    const cutoffDate = cutoff.toLocaleDateString("en-CA");
+    const offset = cutoff.getTimezoneOffset();
+    const cutoffDate = new Date(cutoff.getTime() - offset*60000).toISOString().slice(0,10);
     records = records.filter(d => d.date >= cutoffDate);
   }
 
   const labels = records.map(d => d.date);
+
   const definitions = [
-    { id:"weightChart", label:"Weight (kg)", key:"weight" },
-    { id:"stepsChart", label:"Steps", key:"steps" },
-    { id:"sleepChart", label:"Sleep (hours)", key:"sleep" }
+    {id:"weightChart",label:"Weight (kg)",key:"weight"},
+    {id:"stepsChart",label:"Steps",key:"steps"},
+    {id:"sleepChart",label:"Sleep (hours)",key:"sleep"}
   ];
 
   definitions.forEach(def => {
-    makeChart(def.id, {
+    makeChart(def.id,{
       type:"line",
       data:{
         labels,
@@ -1109,7 +1205,7 @@ function renderCharts() {
     });
   });
 
-  makeChart("painChart", {
+  makeChart("painChart",{
     type:"line",
     data:{
       labels,
@@ -1130,29 +1226,50 @@ function renderCharts() {
         }
       ]
     },
-    options:{ scales:{ y:{ min:0, max:10 } } }
+    options:{scales:{y:{min:0,max:10}}}
   });
 }
 
-function makeChart(id, config) {
+function makeChart(id,config) {
   const canvas = $(id);
-  if (!canvas) return;
-  if (charts[id]) charts[id].destroy();
+  if(!canvas) return;
 
-  charts[id] = new Chart(canvas, {
+  if(charts[id]) charts[id].destroy();
+
+  const dark = document.body.classList.contains("dark-theme");
+  const tickColor = dark ? "#b2aaa9" : "#948991";
+  const gridColor = dark ? "#394a40" : "#eee6e5";
+
+  charts[id] = new Chart(canvas,{
     ...config,
     options:{
       responsive:true,
       maintainAspectRatio:false,
-      plugins:{ legend:{ labels:{ usePointStyle:true, boxWidth:8 } } },
-      scales:{ y:{ beginAtZero:true }, ...(config.options?.scales || {}) },
+      plugins:{
+        legend:{
+          labels:{
+            usePointStyle:true,
+            boxWidth:8,
+            color:dark ? "#eee9e5" : "#514b50"
+          }
+        }
+      },
+      scales:{
+        x:{ticks:{color:tickColor},grid:{color:gridColor}},
+        y:{beginAtZero:true,ticks:{color:tickColor},grid:{color:gridColor}},
+        ...(config.options?.scales || {})
+      },
       ...(config.options || {})
     }
   });
 }
 
+/* BACKUP AND SETTINGS */
 function exportData() {
-  const blob = new Blob([JSON.stringify(tracker, null, 2)], {type:"application/json"});
+  const blob = new Blob([JSON.stringify(tracker,null,2)],{
+    type:"application/json"
+  });
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -1164,36 +1281,38 @@ function exportData() {
 
 async function importData() {
   const file = $("importFile").files[0];
-  if (!file) return showToast("Choose a JSON backup first.");
+  if(!file) return showToast("Choose a JSON backup first.");
 
   try {
     const parsed = JSON.parse(await file.text());
-    if (!Array.isArray(parsed.daily) || !Array.isArray(parsed.workouts)) {
+
+    if(!Array.isArray(parsed.daily) || !Array.isArray(parsed.workouts)) {
       throw new Error("This file doesn't look like a HEALTH.SPACE backup.");
     }
 
-    if (!confirm("Import this backup? It will replace your current tracker records.")) return;
+    if(!confirm("Import this backup? It will replace your current tracker records.")) return;
 
-    tracker = { daily: parsed.daily, workouts: parsed.workouts };
+    tracker = {daily:parsed.daily,workouts:parsed.workouts};
     await saveData();
     renderAll();
     $("importFile").value = "";
     showToast("Backup imported successfully!");
-  } catch (error) {
+  } catch(error) {
     showToast(error.message || "Unable to import file.");
   }
 }
 
 async function deleteAllData() {
-  if (!confirm("Are you sure you want to permanently delete all your daily entries and workouts?")) return;
-  if (!confirm("This cannot be undone. Continue?")) return;
+  if(!confirm("Are you sure you want to permanently delete all your daily entries and workouts?")) return;
+  if(!confirm("This cannot be undone. Continue?")) return;
 
-  tracker = { daily: [], workouts: [] };
+  tracker = {daily:[],workouts:[]};
   await saveData();
   renderAll();
   showToast("Your tracker records have been cleared.");
 }
 
+/* START */
 initialize();
 </script>
 </body>
